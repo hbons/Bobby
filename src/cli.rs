@@ -29,7 +29,7 @@ impl App {
         println!("Usage: bobby [file]...");
         println!();
         println!("Options:");
-        println!("    --help, --version, --deps, --env");
+        println!("    --help, --version, --deps, --env, --new-window");
         println!();
     }
 }

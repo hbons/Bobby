@@ -6,8 +6,10 @@
 
 
 use std::error::Error;
+use std::ops::ControlFlow::{Break, Continue};
 
-use gio::ApplicationFlags;
+use gio::{ApplicationFlags, Cancellable};
+use gio::glib::{ExitCode, OptionArg, OptionFlags};
 use gtk4::prelude::*;
 use libadwaita::Application;
 
@@ -26,6 +28,34 @@ impl Gui for App {
             .application_id(&self.id)
             .flags(ApplicationFlags::HANDLES_OPEN)
             .build();
+
+        app.add_main_option(
+            "new-window",
+            0u8.into(),
+            OptionFlags::NONE,
+            OptionArg::None,
+            "Open a new window",
+            None,
+        );
+
+        app.connect_handle_local_options(|app, options| {
+            match options {
+                options if options.contains("new-window") => {
+                    if let Err(e) = app.register(Cancellable::NONE) {
+                        eprintln!("Failed to register application: {e}");
+                        return Break(ExitCode::FAILURE);
+                    }
+
+                    if app.is_remote() {
+                        app.activate_action("new-window", None);
+                        Break(ExitCode::SUCCESS)
+                    } else {
+                        Continue(())
+                    }
+                }
+                _ => Continue(()),
+            }
+        });
 
         app.connect_open(move |app, files, _| {
             for file in files {
@@ -74,7 +104,7 @@ impl Gui for App {
 
 
         app.add_action(&about_action(&app));
-        app.add_action(&new_action(&app));
+        app.add_action(&new_window_action(&app));
         app.add_action(&open_action(&app));
         app.add_action(&preferences_action(&app));
         app.add_action(&quit_action(&app));

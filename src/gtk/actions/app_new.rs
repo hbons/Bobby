@@ -12,10 +12,10 @@ use libadwaita::Application;
 use crate::gtk::windows::window::window_new;
 
 
-pub fn new_action(app: &Application) -> SimpleAction {
-    app.set_accels_for_action("app.new", &["<Primary>n"]);
+pub fn new_window_action(app: &Application) -> SimpleAction {
+    app.set_accels_for_action("app.new-window", &["<Primary>n"]);
 
-    let action = SimpleAction::new("new", None);
+    let action = SimpleAction::new("new-window", None);
     let app_handle = app.clone();
 
     action.connect_activate(move |_, _| {
