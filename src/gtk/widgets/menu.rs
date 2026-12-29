@@ -36,6 +36,7 @@ pub fn main_menu_new(app: &Application) -> MenuButton {
     app.set_accels_for_action("app.open-menu", &["F10"]);
 
     let menu = Menu::new();
+    menu.append(Some("New Window"), Some("app.new-window"));
     menu.append(Some("Preferences"), Some("app.preferences"));
     menu.append(Some("Keyboard Shortcuts"), Some("app.shortcuts"));
     menu.append(Some("About Bobby"), Some("app.about"));

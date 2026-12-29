@@ -6,3 +6,8 @@ Icon=studio.planetpeanut.Bobby
 Categories=Utility;
 MimeType=application/vnd.sqlite3;application/x-sqlite3;
 Keywords=database;sqlite;sqlite3;db;viewer
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=bobby --new-window
